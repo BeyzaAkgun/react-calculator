@@ -1,0 +1,78 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* full viewport height */
+  margin: 0;     /* remove default spacing */
+  background-color:slategray;
+}
+
+
+.grandparent{
+    height: 90vw;
+    max-height: 500px;
+    width: 80vw;
+    max-width: 400px;
+    background-color: aquamarine;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+   
+}
+
+.parent{
+    display: flex;
+    height: 90%;
+    width: 90%;
+    margin: 30px;
+    background-color: white;
+    box-sizing: border-box;
+    flex-direction: column; /* dikey yığılma */
+}
+.main-row{
+    /* height:25%;
+    width: 100%; */
+    background: darkslategrey;
+    flex: 1; /* display alanı kalan boşluğu alır */
+    font-size: 4rem;
+    color: white;
+}
+
+.button-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Change to columns for side by side */
+    grid-auto-rows: 1fr; /* satırlar eşit yükseklikte */
+    flex:4;
+
+    
+}
+
+button {
+    font-size: 1.5rem;
+    padding: 10px;
+    /* margin: 5px; */
+    /* border-radius: 5px; */
+    border: 1px solid white;
+    transition: transform 0.1s , background-color 0.1s;
+}
+
+.btn-ac{
+  grid-column: span 2; /* spans 2 columns */
+  
+}
+
+.btn-equal{
+    grid-column: span 2; /* spans 2 columns */
+}
+
+
+button:hover{
+    background-color: lightgray;
+    cursor:pointer;
+    transform:scale(1.05);
+}
+button:active{
+    transform: scale(0.95);
+    background-color:deepskyblue ;
+}
