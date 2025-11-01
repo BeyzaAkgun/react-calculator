@@ -1,78 +1,296 @@
+
 body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh; /* full viewport height */
-  margin: 0;     /* remove default spacing */
-  background-color:slategray;
+  height: 100vh;
+  margin: 0;
+  background-color: slategray;
 }
 
 
-.grandparent{
-    height: 90vw;
-    max-height: 500px;
-    width: 80vw;
-    max-width: 400px;
-    background-color: aquamarine;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    
-   
+.grandparent,
+.main-row,
+.button-grid button,
+.history {
+  transition: background-color 0.3s, color 0.3s;
 }
 
-.parent{
-    display: flex;
-    height: 90%;
-    width: 90%;
-    margin: 30px;
-    background-color: white;
-    box-sizing: border-box;
-    flex-direction: column; /* dikey yığılma */
-}
-.main-row{
-    /* height:25%;
-    width: 100%; */
-    background: darkslategrey;
-    flex: 1; /* display alanı kalan boşluğu alır */
-    font-size: 4rem;
-    color: white;
+
+.grandparent {
+  height: 90vw;
+  max-height: 600px;
+  width: 80vw;
+  max-width: 500px;
+  background: color #111825;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.button-grid{
-    display: grid;
-    grid-template-columns: repeat(4, 1fr); /* Change to columns for side by side */
-    grid-auto-rows: 1fr; /* satırlar eşit yükseklikte */
-    flex:4;
 
-    
+.grandparent.dark {
+  background-color: #1f2937;
 }
+
+
+.grandparent.light {
+  background: linear-gradient(145deg, #e3e6ea, #ffffff);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+
+.parent {
+  display: flex;
+  flex-direction: column;
+  height: 90%;
+  width: 90%;
+  margin: 30px;
+  background-color: white;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+
+.main-row {
+  flex: 2;
+  width: 100%;
+  background: darkslategrey;
+  font-size: 3rem;
+  color: white;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+
+.grandparent.dark .main-row {
+  background-color: #0f1720;
+  color: #e5e7eb;
+}
+
+
+.grandparent.light .main-row {
+  background: linear-gradient(to bottom, #fafafa, #eaeaea);
+  color: #111827;
+  border-bottom: 1px solid #d1d5db;
+  box-shadow: inset 0 -2px 6px rgba(0,0,0,0.05);
+}
+
+
+.panel {
+  flex: 3;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+
+.button-grid {
+  flex: 3;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 8px;
+  background: #ececec;
+  box-sizing: border-box;
+}
+
+
+.grandparent.light .button-grid {
+  background: #f5f6f8;
+  border-right: 1px solid #d1d5db;
+}
+
 
 button {
-    font-size: 1.5rem;
-    padding: 10px;
-    /* margin: 5px; */
-    /* border-radius: 5px; */
-    border: 1px solid white;
-    transition: transform 0.1s , background-color 0.1s;
-}
-
-.btn-ac{
-  grid-column: span 2; /* spans 2 columns */
-  
-}
-
-.btn-equal{
-    grid-column: span 2; /* spans 2 columns */
+  font-size: 1.3rem;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  transition: transform 0.1s, background-color 0.1s;
+  background-color: #fff;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
 }
 
 
-button:hover{
-    background-color: lightgray;
-    cursor:pointer;
-    transform:scale(1.05);
+.grandparent.dark .button-grid button {
+  background-color: #111827;
+  color: #e5e7eb;
+  box-shadow: none;
 }
-button:active{
-    transform: scale(0.95);
-    background-color:deepskyblue ;
+
+
+.grandparent.light .button-grid button {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+
+.btn-ac {
+  grid-column: span 2;
+}
+
+.btn-equal {
+  grid-column: span 2;
+}
+
+
+button:hover {
+  background-color: lightgray;
+  cursor: pointer;
+  transform: scale(1.05);
+}
+
+button:active {
+  transform: scale(0.95);
+  background-color: deepskyblue;
+  color: white;
+}
+
+.history {
+  flex: 2;
+  background: #f8f8f8;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.grandparent.dark .history {
+  background: #0b1220;
+  color: #cbd5e1;
+}
+
+
+.history-header {
+  position: sticky;
+  top: 0;
+  background: #f8f8f8;
+  padding-bottom: 6px;
+  z-index: 1;
+}
+
+.grandparent.dark .history-header {
+  background: transparent;
+}
+
+.history h1 {
+  font-size: 1rem;
+  margin: 0 0 8px 0;
+}
+
+
+.history-entry {
+  font-size: 0.9rem;
+  border-bottom: 1px solid #ddd;
+  padding: 4px 0;
+  word-wrap: break-word;
+  opacity: 0.6;
+  transition: opacity 0.3s ease background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.grandparent.dark .history-entry {
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  color: #cbd5e1;
+  background: transparent;
+}
+
+.history-entry:last-of-type {
+  opacity: 1;
+  background-color: #fff;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.history-entry:hover {
+  background-color: #e0e0e0;
+  opacity: 0.9;
+}
+
+.grandparent.dark .history-entry:hover {
+  background-color: rgba(255,255,255,0.03);
+  opacity: 1;
+}
+
+
+.theme-toggle,
+.speech-button {
+  border: none;
+  padding: 6px 10px;
+  margin: 8px 6px 8px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+  box-sizing: border-box;
+  height: 38px;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle:hover,
+.speech-button:hover {
+  transform: translateY(-2px);
+}
+
+
+.grandparent.dark .theme-toggle,
+.grandparent.dark .speech-button {
+  background: #111827;
+  color: #e5e7eb;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset;
+}
+
+
+.grandparent.light .theme-toggle,
+.grandparent.light .speech-button {
+  background: #ffffff;
+  color: #0b1220;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04) inset;
+}
+
+.grandparent.light .clear-history-btn{
+  background-color: #e64242;
+  color: white;
+}
+
+.speech-button svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+
+.clear-history-btn {
+  margin-top: auto;
+  align-self: center;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+}
+
+.clear-history-btn:hover {
+  background: #ff0000;
+}
+
+
+.history::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
 }
