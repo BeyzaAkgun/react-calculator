@@ -1,4 +1,4 @@
-markdown
+
 # 🧮 Advanced React Calculator
 
 A modern, feature-rich calculator built with React featuring voice recognition, dark mode, and calculation history.
